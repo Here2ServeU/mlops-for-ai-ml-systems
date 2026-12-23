@@ -1,0 +1,10 @@
+{
+  "new-soup": {
+    "5":  {"dog": {"seen": 300, "old_right": 270, "new_right": 285}, "cat": {"seen": 300, "old_right": 265, "new_right": 280}, "rabbit": {"seen": 50, "old_right": 45, "new_right": 20}},
+    "25": {"dog": {"seen": 1500, "old_right": 1350, "new_right": 1425}, "cat": {"seen": 1500, "old_right": 1325, "new_right": 1400}, "rabbit": {"seen": 250, "old_right": 225, "new_right": 100}}
+  },
+  "better-soup": {
+    "5":  {"dog": {"seen": 300, "old_right": 270, "new_right": 280}, "cat": {"seen": 300, "old_right": 265, "new_right": 275}, "rabbit": {"seen": 50, "old_right": 45, "new_right": 46}},
+    "25": {"dog": {"seen": 1500, "old_right": 1350, "new_right": 1400}, "cat": {"seen": 1500, "old_right": 1325, "new_right": 1395}, "rabbit": {"seen": 250, "old_right": 225, "new_right": 228}}
+  }
+}

@@ -1,0 +1,7 @@
+# The recipe card. Rebuild the box anywhere with:  python -m pip install -r requirements.txt
+# MLflow keeps the notebook and the shelf. It brings some large packages, so the first install takes a few minutes.
+mlflow==3.19.0
+scikit-learn==1.9.1
+pandas==3.0.5
+numpy==2.3.5
+pytest==9.2.0
