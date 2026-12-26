@@ -6,11 +6,19 @@ A hands-on course by **Emmanuel Naweji** · Transformed 2 Succeed (T2S). Plain, 
 
 ## Start here
 
-1. **Watch one setup video.** It installs Git, Python and VS Code: **[Mac](https://www.youtube.com/watch?v=8ZIiXg4XOY0)** · **[Windows](https://www.youtube.com/watch?v=f091sbQSv7I)**
-2. Follow **[START-HERE.md](START-HERE.md)** to download the course and build your box.
-3. Open **[Lesson 1.1](stage-1/lesson-1-1/README.md)**.
+You need no IT experience. Never opened a terminal? START-HERE shows you how.
+
+1. **Watch the setup video for your computer.** Only that one. Pause when you need to, and type along.
+   - Mac: [Install Git, Python and VS Code on a Mac](https://www.youtube.com/watch?v=8ZIiXg4XOY0) <!-- TODO: swap in Emmanuel's own T2S Mac video -->
+   - Windows: [Install Git, Python and VS Code on Windows](https://www.youtube.com/watch?v=f091sbQSv7I) <!-- TODO: swap in Emmanuel's own T2S Windows video -->
+2. Follow **[START-HERE.md](START-HERE.md)**. You'll meet the terminal, and download the course.
+3. Open **[Lesson 1](lesson-01-the-lab-notebook/README.md)**.
 
 New to the idea? Read the [one-page explainer](docs/EXPLAINER.md) first.
+
+## The promise
+
+> By the end, you track every experiment, watch a live model, notice when the world changes, release a new version safely, and go back when you need to.
 
 ## The one picture
 
@@ -18,34 +26,46 @@ New to the idea? Read the [one-page explainer](docs/EXPLAINER.md) first.
 
 | With milk and soup | With a model | Lesson |
 |---|---|:-:|
-| Write down the recipe | Log every run | 1.1 |
-| Label the carton | Register each version, and mark the one in use | 1.2 |
-| Watch the fridge's temperature | Watch the service, and its answers | 2.1 |
-| Check the date | Notice when the world changes | 2.2 |
-| Let one table taste it first | Shadow, canary and rollback | 3.1 |
+| Write down the recipe | Log every run | 1 |
+| Label the carton | Register each version, and mark the one in use | 2 |
+| Watch the fridge's temperature | Watch the service, and its answers | 3 |
+| Check the date | Notice when the world changes | 4 |
+| Let one table taste it first | Shadow, canary and rollback | 5 |
 
-## The journey: 3 stages, 5 lessons, 120 minutes
+## The journey: 5 lessons, 120 minutes
 
 | Lesson | Title | Core idea | You make | Time |
 |:-:|---|---|---|:-:|
-| | **Stage 1: Know What You Shipped** | | | **45 min** |
-| 1.1 | [The Lab Notebook](stage-1/lesson-1-1/README.md) | *If you didn't write it down, it didn't happen.* | `five_runs.py` | 25 min |
-| 1.2 | [The Model Shelf](stage-1/lesson-1-2/README.md) | *One shelf, clear labels, one in use.* | `shelf.py` | 20 min |
-| | **Stage 2: Watch It Work** | | | **50 min** |
-| 2.1 | [The Health Monitor](stage-2/lesson-2-1/README.md) | *Running is not the same as right.* | `health.py` | 25 min |
-| 2.2 | [The Weather Station](stage-2/lesson-2-2/README.md) | *The model didn't change. The world did.* | `drift.py` | 25 min |
-| | **Stage 3: Release Safely & make ready** | | | **25 min** |
-| 3.1 | [The Test Kitchen](stage-3/lesson-3-1/README.md) | *One table tastes it first.* | `canary.py` | 25 min |
+| 1 | [The Lab Notebook](lesson-01-the-lab-notebook/README.md) | *If you didn't write it down, it didn't happen.* | `five_runs.py` | 25 min |
+| 2 | [The Model Shelf](lesson-02-the-model-shelf/README.md) | *One shelf, clear labels, one in use.* | `shelf.py` | 20 min |
+| 3 | [The Health Monitor](lesson-03-the-health-monitor/README.md) | *Running is not the same as right.* | `health.py` | 25 min |
+| 4 | [The Weather Station](lesson-04-the-weather-station/README.md) | *The model didn't change. The world did.* | `drift.py` | 25 min |
+| 5 | [The Test Kitchen](lesson-05-the-test-kitchen/README.md) | *One table tastes it first.* | `canary.py` | 25 min |
 
-Setup time is separate. Tick each lesson off in [PROGRESS.md](PROGRESS.md).
+**25 + 20 + 25 + 25 + 25 = 120 minutes.** Setup and the Terminal Bridge are outside the clock.
+Tick each lesson off in [PROGRESS.md](PROGRESS.md).
+
+## What this course is, and isn't
+
+This course teaches the daily habits that keep one model healthy.
+
+**Not yet:** feature stores, big pipeline tools, running MLflow for a whole company, and dashboards in Prometheus and Grafana.
+
+## What you'll be able to do
+
+- Log every run, and pick one with a reason
+- Register versions, and name the live one
+- Build a dashboard and an alert people trust
+- Find drift, and retrain only if it helps
+- Release to a few first, and go back fast
 
 ## Check your work
 
-| Command | Windows, or no `make` | What it tells you |
+| Command | Shortcut, if you have `make` | What it tells you |
 |---|---|---|
-| `make check` | `python course.py check` | Does the course work on this computer? |
-| `make my-check` | `python course.py my-check` | A score for your own work, with hints |
-| `make ready` | `python course.py ready` | Have you finished every lab? |
+| `python course.py check` | `make check` | Does the course work on this computer? |
+| `python course.py my-check` | `make my-check` | A score for your own work, with hints |
+| `python course.py ready` | `make ready` | Have you finished every lab? |
 
 You save your files in [my-work/](my-work/README.md). Try each lab before you open [solutions/](solutions/README.md).
 
@@ -65,13 +85,13 @@ This is **course 9 of 12**. It's the fifth specialty. Take Python and DevOps for
 | 1 | [Linux for AI/ML Systems](https://github.com/Here2ServeU/linux-for-ai-ml-systems) | Foundation |
 | 2 | [Python for AI/ML Systems](https://github.com/Here2ServeU/python-for-ai-ml-systems) | Foundation |
 | 3 | [DevOps for AI/ML Systems](https://github.com/Here2ServeU/devops-for-ai-ml-systems) | Foundation |
-| 4 | Cloud for AI/ML Systems | Foundation |
-| 5 | Kubernetes for AI/ML Systems | Specialty |
-| 6 | LLMs for AI/ML Systems | Specialty |
-| 7 | RAG for AI/ML Systems | Specialty |
-| 8 | ML and GPUs for AI/ML Systems | Specialty |
+| 4 | [Cloud for AI/ML Systems](https://github.com/Here2ServeU/cloud-for-ai-ml-systems) | Foundation |
+| 5 | [Kubernetes for AI/ML Systems](https://github.com/Here2ServeU/kubernetes-for-ai-ml-systems) | Specialty |
+| 6 | [LLMs for AI/ML Systems](https://github.com/Here2ServeU/llms-for-ai-ml-systems) | Specialty |
+| 7 | [RAG for AI/ML Systems](https://github.com/Here2ServeU/rag-for-ai-ml-systems) | Specialty |
+| 8 | [ML and GPUs for AI/ML Systems](https://github.com/Here2ServeU/ml-and-gpus-for-ai-ml-systems) | Specialty |
 | **9** | **MLOps for AI/ML Systems** | **You are here** |
-| 10 | AI Agents for AI/ML Systems | Specialty |
+| 10 | [AI Agents for AI/ML Systems](https://github.com/Here2ServeU/ai-agents-for-ai-ml-systems) | Specialty |
 
 It leads to **Zero to AI Ch 04, 11–15** and **ARK Lesson 11**. Courses 11 and 12 are
 [Zero to AI/ML Systems Engineering](https://github.com/Here2ServeU/zero-2-ai-systems-engineer) and the ARK Agent Platform.

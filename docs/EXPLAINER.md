@@ -22,4 +22,4 @@ things worse.
 **Where the picture stops being true.** Milk always goes bad. A model can stay good for years, if its world doesn't change. So you
 measure. You don't guess.
 
-**Try this today.** Do [START-HERE.md](../START-HERE.md), then open Lesson 1.1.
+**Try this today.** Do [START-HERE.md](../START-HERE.md), then open [Lesson 1](../lesson-01-the-lab-notebook/README.md).

@@ -1,32 +1,29 @@
-# Lesson 2.1: The Health Monitor
+# Lesson 3: The Health Monitor
 
-**Stage 2: Watch It Work** · 25 minutes · free and offline, on your own computer
+25 minutes · free and offline, on your own computer
 
 > **Core idea:** Running is not the same as right.
 
+**Before you start:** look for `(.venv)` at the start of your prompt. Not there? [Turn on your box](../START-HERE.md#turn-on-your-box).
 **Remember this?** What should never change once saved? *(A version.)*
+Every command works on Mac and Windows, typed exactly as written, from the course folder.
 
 ## The story
 
 A car's dashboard shows speed, fuel, and heat. You don't wait for smoke. But no light tells you that you are
 driving to the wrong city.
 
-## The three steps
+**Your station:** the third one. You **watch the fridge**.
 
-| Step | What you do |
-|---|---|
-| **1. Watch the service** | Speed, errors, and traffic |
-| **2. Watch the model** | Inputs and answers |
-| **3.** | Alert only when a person must act |
+```text
+write the recipe -> label the carton -> [WATCH THE FRIDGE] -> check the date -> let one table taste
+```
 
-## New words
+**Three steps today:**
 
-| Word | Plain words |
-|---|---|
-| **Metric** | A number over time |
-| **Log** | A written record of events |
-| **Alert** | A message that needs action |
-| **SLO** | The service level you aim for |
+1. **Watch the service:** speed, errors, and traffic
+2. **Watch the model:** inputs and answers
+3. Alert only when a person must act
 
 ## Your 25 minutes
 
@@ -43,9 +40,11 @@ driving to the wrong city.
 
 Here are two parts of the same hour:
 
+**Guess first:** which part of the hour is broken?
+
 <!-- run -->
 ```bash
-python stage-2/lesson-2-1/demo/two_healthy.py
+python lesson-03-the-health-monitor/demo/two_healthy.py
 ```
 
 **You should see:**
@@ -64,13 +63,25 @@ In the last ten minutes, nearly every call worked. A normal dashboard would be a
 
 You need to watch both.
 
+## New words
+
+| Word | Plain words |
+|---|---|
+| **Metric** | A number over time |
+| **Log** | A written record of events |
+| **Alert** | A message that needs action |
+
+One more, for later in this lesson: **SLO**: the service level you aim for.
+
 ## 2. The Four Numbers (5 min)
 
 Four numbers tell you most of what you need about a **service**:
 
+**Guess first:** what happens to the slowest call when traffic doubles?
+
 <!-- run -->
 ```bash
-python stage-2/lesson-2-1/demo/four_numbers.py
+python lesson-03-the-health-monitor/demo/four_numbers.py
 ```
 
 **You should see:**
@@ -110,7 +121,7 @@ This alarm is too nervous. It fires for one bad minute, over 4%:
 
 <!-- run -->
 ```bash
-python stage-2/lesson-2-1/demo/alarm.py
+python lesson-03-the-health-monitor/demo/alarm.py
 ```
 
 **You should see:**
@@ -121,7 +132,7 @@ python stage-2/lesson-2-1/demo/alarm.py
 
 Only one of those is the real problem. The rest are noise.
 
-1. Open `stage-2/lesson-2-1/demo/alarm.py`. Change `LIMIT` to `0.2`, and keep `IN_A_ROW = 1`. Save, and run it. Better. But one-minute blips still get through.
+1. Open `lesson-03-the-health-monitor/demo/alarm.py`. Change `LIMIT` to `0.2`, and keep `IN_A_ROW = 1`. Save, and run it. Better. But one-minute blips still get through.
 2. Now change `IN_A_ROW` to `3`. Run it again.
 
 **You should see:**
@@ -142,7 +153,7 @@ Copy the half-done file:
 
 | Mac · Linux | Windows (PowerShell) |
 |---|---|
-| `cp stage-2/lesson-2-1/practice/health.py my-work/` | `Copy-Item stage-2/lesson-2-1/practice/health.py my-work/` |
+| `cp lesson-03-the-health-monitor/practice/health.py my-work/` | `Copy-Item lesson-03-the-health-monitor/practice/health.py my-work/` |
 
 Open `my-work/health.py`, and fill the three gaps:
 
@@ -159,14 +170,14 @@ alert fired **once**, at minute 40.
 
 ## Checkpoint
 
-| Mac · Linux | Windows, or no `make` |
+| Mac and Windows | Shortcut, if you have `make` |
 |---|---|
-| `make my-check LESSON=2.1` | `python course.py my-check 2.1` |
+| `python course.py my-check 3` | `make my-check LESSON=3` |
 
 **You should see:**
 
 ```text
-Lesson 2.1 - The Health Monitor
+Lesson 3 - The Health Monitor
   Score: 3 / 3
 ```
 
@@ -176,12 +187,12 @@ The checker also tries hours you haven't seen: some with blips, and one with two
 
 ## Stuck?
 
-| You see | Do this |
-|---|---|
-| `NameError: name '____' is not defined` | A gap is still there. Search the file for `____` |
-| The alert never fires | `bad` must keep growing: `bad + 1`, not `1` |
-| It fires for one-minute blips | A good minute must set `bad` back to 0 |
-| Every minute looks broken | You have the share that worked. The errors are the rest |
+| You see | What it means | Do this |
+|---|---|---|
+| `NameError: name '____' is not defined` | Python met a gap you haven't filled | Search the file for `____` |
+| The alert never fires | The counter never gets past 1 | `bad` must keep growing: `bad + 1`, not `1` |
+| It fires for one-minute blips | The counter never starts again | A good minute must set `bad` back to 0 |
+| Every minute looks broken | You have it upside down | You have the share that worked. The errors are the rest |
 
 ## Self-check
 
@@ -203,7 +214,7 @@ Use the car. Which light on the dashboard makes you stop? Which one does everyon
 
 **You have a dashboard.** Next: notice when the world changes.
 
-Go to **[Lesson 2.2: The Weather Station](../../stage-2/lesson-2-2/README.md)**.
+Go to **[Lesson 4: The Weather Station](../lesson-04-the-weather-station/README.md)**.
 
 ---
 

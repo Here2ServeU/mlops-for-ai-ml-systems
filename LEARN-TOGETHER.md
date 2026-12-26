@@ -17,11 +17,11 @@ You don't need to know the topic to help someone learn it. You need to ask good 
 
 | Lesson | Ask |
 |:-:|---|
-| 1.1 | What's the best thing you ever cooked or built and couldn't repeat? What didn't you write down? |
-| 1.2 | How do you know which file is the real one? |
-| 2.1 | What warning have you learned to ignore? Why? |
-| 2.2 | What used to be a good rule for you, and isn't anymore? |
-| 3.1 | How would you try a new idea on just a few people first? |
+| 1 | What's the best thing you ever cooked or built and couldn't repeat? What didn't you write down? |
+| 2 | How do you know which file is the real one? |
+| 3 | What warning have you learned to ignore? Why? |
+| 4 | What used to be a good rule for you, and isn't anymore? |
+| 5 | How would you try a new idea on just a few people first? |
 
 ## The membership
 

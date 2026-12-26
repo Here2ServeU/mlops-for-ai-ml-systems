@@ -1,31 +1,28 @@
-# Lesson 1.2: The Model Shelf
+# Lesson 2: The Model Shelf
 
-**Stage 1: Know What You Shipped** · 20 minutes · free and offline, on your own computer
+20 minutes · free and offline, on your own computer
 
 > **Core idea:** One shelf, clear labels, one in use.
 
+**Before you start:** look for `(.venv)` at the start of your prompt. Not there? [Turn on your box](../START-HERE.md#turn-on-your-box).
 **Remember this?** What three things do you log? *(Settings, scores, and the model file.)*
+Every command works on Mac and Windows, typed exactly as written, from the course folder.
 
 ## The story
 
 A pharmacy keeps every bottle labeled: what it is, when it came, and whether it is approved. Nobody guesses.
 
-## The three steps
+**Your station:** the second one. You **label the carton**.
 
-| Step | What you do |
-|---|---|
-| **1.** | Put the model on the shelf |
-| **2. Label it** | Version, data, and score |
-| **3.** | Mark the one in use |
+```text
+write the recipe -> [LABEL THE CARTON] -> watch the fridge -> check the date -> let one table taste
+```
 
-## New words
+**Three steps today:**
 
-| Word | Plain words |
-|---|---|
-| **Registry** | The shelf for model versions |
-| **Version** | A number that never changes |
-| **Alias** | A movable label such as "champion" |
-| **Lineage** | The trail from model back to data |
+1. Put the model on the shelf
+2. **Label it:** version, data, and score
+3. Mark the one in use
 
 ## Your 20 minutes
 
@@ -42,9 +39,11 @@ A pharmacy keeps every bottle labeled: what it is, when it came, and whether it 
 
 Here's how most teams start:
 
+**Guess first:** which of these files is live?
+
 <!-- run -->
 ```bash
-python stage-1/lesson-1-2/demo/folders_fail.py
+python lesson-02-the-model-shelf/demo/folders_fail.py
 ```
 
 **You should see:**
@@ -60,6 +59,16 @@ live: nobody knows
 A file name isn't a version. Anyone can save over it. A **version** is a number that never changes. Version 2 is version 2
 forever.
 
+## New words
+
+| Word | Plain words |
+|---|---|
+| **Registry** | The shelf for model versions |
+| **Version** | A number that never changes |
+| **Alias** | A movable label such as "champion" |
+
+One more, for later in this lesson: **Lineage**: the trail from model back to data.
+
 ## 2. Register and Label (4 min)
 
 A **registry** is the shelf for your models. Each version gets labels, like a pharmacy bottle: what it is, when it came and who
@@ -67,9 +76,11 @@ says it's good.
 
 Then there's one special label that can move. MLflow calls it an **alias**. Ours is `champion`: the one in use.
 
+**Guess first:** the label moves. Does the app's code change?
+
 <!-- run -->
 ```bash
-python stage-1/lesson-1-2/demo/move_label.py
+python lesson-02-the-model-shelf/demo/move_label.py
 ```
 
 **You should see:**
@@ -85,9 +96,11 @@ Look at what changed: the label. The app didn't change at all. It just asks for 
 
 One day, someone will ask: "Why did it say no to my dog?" You need the trail:
 
+**Guess first:** how many steps from the live label back to the data?
+
 <!-- run -->
 ```bash
-python stage-1/lesson-1-2/demo/trail.py
+python lesson-02-the-model-shelf/demo/trail.py
 ```
 
 **You should see:**
@@ -114,11 +127,11 @@ Do this after the lab. Put the label on the wrong bottle:
 
 **Your job:** Register two versions and set the live one.
 
-Copy the half-done file. It uses your notebook from Lesson 1.1.
+Copy the half-done file. It uses your notebook from Lesson 1.
 
 | Mac · Linux | Windows (PowerShell) |
 |---|---|
-| `cp stage-1/lesson-1-2/practice/shelf.py my-work/` | `Copy-Item stage-1/lesson-1-2/practice/shelf.py my-work/` |
+| `cp lesson-02-the-model-shelf/practice/shelf.py my-work/` | `Copy-Item lesson-02-the-model-shelf/practice/shelf.py my-work/` |
 
 Open `my-work/shelf.py`, and fill the three gaps:
 
@@ -136,14 +149,14 @@ Now time yourself. "What's live, and what data did it learn from?" Can you answe
 
 ## Checkpoint
 
-| Mac · Linux | Windows, or no `make` |
+| Mac and Windows | Shortcut, if you have `make` |
 |---|---|
-| `make my-check LESSON=1.2` | `python course.py my-check 1.2` |
+| `python course.py my-check 2` | `make my-check LESSON=2` |
 
 **You should see:**
 
 ```text
-Lesson 1.2 - The Model Shelf
+Lesson 2 - The Model Shelf
   Score: 3 / 3
 ```
 
@@ -151,12 +164,12 @@ If something is off, it gives you a hint. It never shows the answer.
 
 ## Stuck?
 
-| You see | Do this |
-|---|---|
-| `There's no notebook yet` | Run `my-work/five_runs.py` first. Or: `python course.py catch-up 1.2`, and copy the file |
-| `NameError: name '____' is not defined` | A gap is still there. Search the file for `____` |
-| `KeyError: 'f1'` | The run has no score. Finish gap 2 in Lesson 1.1, and run it again |
-| `KeyError: 'data'` | It's a tag, not a metric. Look in `run.data.tags` |
+| You see | What it means | Do this |
+|---|---|---|
+| `There's no notebook yet` | The shelf needs your runs from Lesson 1 | Run `my-work/five_runs.py` first. Or: `python course.py catch-up 2`, and copy the file |
+| `NameError: name '____' is not defined` | Python met a gap you haven't filled | Search the file for `____` |
+| `KeyError: 'f1'` | One run was logged with no score | The run has no score. Finish gap 2 in Lesson 1, and run it again |
+| `KeyError: 'data'` | You're looking in the wrong place | It's a tag, not a metric. Look in `run.data.tags` |
 
 ## Self-check
 
@@ -178,7 +191,7 @@ Open a kitchen cupboard. Which jar has no label? What would you need to write on
 
 **You know what is live.** Next: watch it work.
 
-Go to **[Lesson 2.1: The Health Monitor](../../stage-2/lesson-2-1/README.md)**.
+Go to **[Lesson 3: The Health Monitor](../lesson-03-the-health-monitor/README.md)**.
 
 ---
 

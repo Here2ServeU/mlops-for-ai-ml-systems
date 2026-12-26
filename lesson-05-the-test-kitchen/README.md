@@ -1,32 +1,29 @@
-# Lesson 3.1: The Test Kitchen
+# Lesson 5: The Test Kitchen
 
-**Stage 3: Release Safely & make ready** · 25 minutes · free and offline, on your own computer
+25 minutes · free and offline, on your own computer
 
 > **Core idea:** One table tastes it first.
 
+**Before you start:** look for `(.venv)` at the start of your prompt. Not there? [Turn on your box](../START-HERE.md#turn-on-your-box).
 **Remember this?** Drift is high but the score is steady. Retrain? *(Not always. Look into it first.)*
+Every command works on Mac and Windows, typed exactly as written, from the course folder.
 
 ## The story
 
 A chef has a new soup. She doesn't serve the whole room. She gives it to one table, watches their faces, and
 then decides.
 
-## The three steps
+**Your station:** the fifth one. You **let one table taste it first**.
 
-| Step | What you do |
-|---|---|
-| **1. Shadow** | Run it beside the old one, unseen |
-| **2. Canary** | A few real users first |
-| **3.** | Promote or roll back |
+```text
+write the recipe -> label the carton -> watch the fridge -> check the date -> [LET ONE TABLE TASTE]
+```
 
-## New words
+**Three steps today:**
 
-| Word | Plain words |
-|---|---|
-| **Shadow** | A new model that answers but is not used |
-| **Canary** | A release to a few users |
-| **Rollback** | Going back to the last good version |
-| **Champion and challenger** | The live model and the one trying to replace it |
+1. **Shadow:** run it beside the old one, unseen
+2. **Canary:** a few real users first
+3. Promote or roll back
 
 ## Your 25 minutes
 
@@ -43,9 +40,11 @@ then decides.
 
 The new model did well in your tests. Real visitors are different. So let it into the kitchen slowly.
 
+**Guess first:** in which way do no visitors see the new answers?
+
 <!-- run -->
 ```bash
-python stage-3/lesson-3-1/demo/three_ways.py
+python lesson-05-the-test-kitchen/demo/three_ways.py
 ```
 
 **You should see:**
@@ -65,6 +64,16 @@ full        the new model answers 1000 calls, and 1000 visitors see its answer
 
 The live model is the **champion**. The new one is the **challenger**. It has to earn the place.
 
+## New words
+
+| Word | Plain words |
+|---|---|
+| **Shadow** | A new model that answers but is not used |
+| **Canary** | A release to a few users |
+| **Rollback** | Going back to the last good version |
+
+One more, for later in this lesson: **Champion and challenger**: the live model and the one trying to replace it.
+
 ## 2. Set the Rules First (4 min)
 
 Write the rules **before** the release. After, you'll want it to pass, and hope will move the bar.
@@ -77,9 +86,11 @@ Ours are:
 
 Why "no group", and not "on average"?
 
+**Guess first:** the average went up. Did every group gain?
+
 <!-- run -->
 ```bash
-python stage-3/lesson-3-1/demo/average_hides.py
+python lesson-05-the-test-kitchen/demo/average_hides.py
 ```
 
 **You should see:**
@@ -98,9 +109,11 @@ group.**
 
 Things will go wrong. What matters is how fast you get back.
 
+**Guess first:** which is faster, retraining or moving a label?
+
 <!-- run -->
 ```bash
-python stage-3/lesson-3-1/demo/go_back.py
+python lesson-05-the-test-kitchen/demo/go_back.py
 ```
 
 **You should see:**
@@ -134,7 +147,7 @@ Copy the half-done file:
 
 | Mac · Linux | Windows (PowerShell) |
 |---|---|
-| `cp stage-3/lesson-3-1/practice/canary.py my-work/` | `Copy-Item stage-3/lesson-3-1/practice/canary.py my-work/` |
+| `cp lesson-05-the-test-kitchen/practice/canary.py my-work/` | `Copy-Item lesson-05-the-test-kitchen/practice/canary.py my-work/` |
 
 Open `my-work/canary.py`, and fill the three gaps:
 
@@ -150,14 +163,14 @@ python my-work/canary.py
 
 ## Checkpoint
 
-| Mac · Linux | Windows, or no `make` |
+| Mac and Windows | Shortcut, if you have `make` |
 |---|---|
-| `make my-check LESSON=3.1` | `python course.py my-check 3.1` |
+| `python course.py my-check 5` | `make my-check LESSON=5` |
 
 **You should see:**
 
 ```text
-Lesson 3.1 - The Test Kitchen
+Lesson 5 - The Test Kitchen
   Score: 3 / 3
 ```
 
@@ -175,12 +188,12 @@ Every line should say `[OK]`.
 
 ## Stuck?
 
-| You see | Do this |
-|---|---|
-| `NameError: name '____' is not defined` | A gap is still there. Search the file for `____` |
-| Both soups stop at 5% | A group may lose a little. Compare with `old - MAX_DROP` |
-| Both soups reach 100% | Check which way your `<` points |
-| Version 1 is live after a good release | Gap 3 should read the challenger's number from `shelf` |
+| You see | What it means | Do this |
+|---|---|---|
+| `NameError: name '____' is not defined` | Python met a gap you haven't filled | Search the file for `____` |
+| Both soups stop at 5% | Your rule is too strict | A group may lose a little. Compare with `old - MAX_DROP` |
+| Both soups reach 100% | Your rule never says stop | Check which way your `<` points |
+| Version 1 is live after a good release | The label didn't move | Gap 3 should read the challenger's number from `shelf` |
 
 ## Self-check
 
@@ -202,7 +215,7 @@ Pick a change at home, like a new dinner rule. How would you try it on one night
 
 **You can release without fear.** Next: AI Agents for AI/ML Systems.
 
-Bring your own project to the **[capstone](../../docs/CAPSTONE.md)**.
+Bring your own project to the **[capstone](../docs/CAPSTONE.md)**.
 
 ---
 

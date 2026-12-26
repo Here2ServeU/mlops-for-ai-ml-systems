@@ -1,31 +1,28 @@
-# Lesson 2.2: The Weather Station
+# Lesson 4: The Weather Station
 
-**Stage 2: Watch It Work** · 25 minutes · free and offline, on your own computer
+25 minutes · free and offline, on your own computer
 
 > **Core idea:** The model didn't change. The world did.
 
+**Before you start:** look for `(.venv)` at the start of your prompt. Not there? [Turn on your box](../START-HERE.md#turn-on-your-box).
 **Remember this?** The service is up. Is the model fine? *(You can't tell without checking its answers.)*
+Every command works on Mac and Windows, typed exactly as written, from the course folder.
 
 ## The story
 
 You pack for summer in January and look silly. The clothes are fine. The season changed.
 
-## The three steps
+**Your station:** the fourth one. You **check the date**.
 
-| Step | What you do |
-|---|---|
-| **1.** | Compare today's data with the training data |
-| **2.** | Find out why it moved |
-| **3.** | Retrain only if it helps |
+```text
+write the recipe -> label the carton -> watch the fridge -> [CHECK THE DATE] -> let one table taste
+```
 
-## New words
+**Three steps today:**
 
-| Word | Plain words |
-|---|---|
-| **Data drift** | The inputs changed |
-| **Concept drift** | The right answer changed |
-| **Baseline** | What normal looked like |
-| **Retraining** | Teaching the model again |
+1. Compare today's data with the training data
+2. Find out why it moved
+3. Retrain only if it helps
 
 ## Your 25 minutes
 
@@ -42,9 +39,11 @@ You pack for summer in January and look silly. The clothes are fine. The season 
 
 This model learned in January. Nobody has touched it since.
 
+**Guess first:** nobody touched the model. Will its score stay the same?
+
 <!-- run -->
 ```bash
-python stage-2/lesson-2-2/demo/sliding_score.py
+python lesson-04-the-weather-station/demo/sliding_score.py
 ```
 
 **You should see:**
@@ -62,13 +61,25 @@ It was good for two months. Then it fell off a cliff in April. The code is the s
 In real life, this is hard to see. You need the true answers to get a score, and they often come weeks later. So you watch the
 **inputs** too, because you have those right away.
 
+## New words
+
+| Word | Plain words |
+|---|---|
+| **Data drift** | The inputs changed |
+| **Concept drift** | The right answer changed |
+| **Baseline** | What normal looked like |
+
+One more, for later in this lesson: **Retraining**: teaching the model again.
+
 ## 2. Measure the Shift (5 min)
 
 Look at the ages in January, your **baseline**, and then in April:
 
+**Guess first:** which pets are in April that weren't in January?
+
 <!-- run -->
 ```bash
-python stage-2/lesson-2-2/demo/two_charts.py
+python lesson-04-the-weather-station/demo/two_charts.py
 ```
 
 **You should see:**
@@ -114,7 +125,7 @@ Someone swapped the yes and no answers in the new data. Watch what retraining do
 
 <!-- run -->
 ```bash
-python stage-2/lesson-2-2/demo/broken_data.py
+python lesson-04-the-weather-station/demo/broken_data.py
 ```
 
 **You should see:**
@@ -127,7 +138,7 @@ gate: STOP. Keep the old one
 
 The new model is worse, and the gate stopped it. Without the gate, you'd have shipped it, because "retraining is good".
 
-1. Open `stage-2/lesson-2-2/demo/broken_data.py`. Change `BROKEN = True` to `BROKEN = False`. Save, and run it.
+1. Open `lesson-04-the-weather-station/demo/broken_data.py`. Change `BROKEN = True` to `BROKEN = False`. Save, and run it.
 2. With good data, the new model wins, and the gate lets it through. Put `True` back.
 
 ## Lab (12 min)
@@ -138,7 +149,7 @@ Copy the half-done file:
 
 | Mac · Linux | Windows (PowerShell) |
 |---|---|
-| `cp stage-2/lesson-2-2/practice/drift.py my-work/` | `Copy-Item stage-2/lesson-2-2/practice/drift.py my-work/` |
+| `cp lesson-04-the-weather-station/practice/drift.py my-work/` | `Copy-Item lesson-04-the-weather-station/practice/drift.py my-work/` |
 
 Open `my-work/drift.py`, and fill the three gaps:
 
@@ -157,14 +168,14 @@ find **why**.
 
 ## Checkpoint
 
-| Mac · Linux | Windows, or no `make` |
+| Mac and Windows | Shortcut, if you have `make` |
 |---|---|
-| `make my-check LESSON=2.2` | `python course.py my-check 2.2` |
+| `python course.py my-check 4` | `make my-check LESSON=4` |
 
 **You should see:**
 
 ```text
-Lesson 2.2 - The Weather Station
+Lesson 4 - The Weather Station
   Score: 3 / 3
 ```
 
@@ -172,12 +183,12 @@ If something is off, it gives you a hint. It never shows the answer.
 
 ## Stuck?
 
-| You see | Do this |
-|---|---|
-| `NameError: name '____' is not defined` | A gap is still there. Search the file for `____` |
-| `shift( ) missing 1 required positional argument` | It needs three things: the old pets, the new pets and the column |
-| `TypeError: 'dict_values'` | `max(moved, key=moved.get)` gives you the name with the biggest value |
-| "I tried data that never moved" | Let the code decide. Don't type in the month or the column |
+| You see | What it means | Do this |
+|---|---|---|
+| `NameError: name '____' is not defined` | Python met a gap you haven't filled | Search the file for `____` |
+| `shift( ) missing 1 required positional argument` | The function got too few things | It needs three things: the old pets, the new pets and the column |
+| `TypeError: 'dict_values'` | You need the name, not the whole list | `max(moved, key=moved.get)` gives you the name with the biggest value |
+| "I tried data that never moved" | The answer is typed in, not worked out | Let the code decide. Don't type in the month or the column |
 
 ## Self-check
 
@@ -199,7 +210,7 @@ Look outside. What would you wear today that you wouldn't wear in six months? Di
 
 **You can see change coming.** Next: release without fear.
 
-Go to **[Lesson 3.1: The Test Kitchen](../../stage-3/lesson-3-1/README.md)**.
+Go to **[Lesson 5: The Test Kitchen](../lesson-05-the-test-kitchen/README.md)**.
 
 ---
 
