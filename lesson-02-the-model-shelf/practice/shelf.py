@@ -1,4 +1,4 @@
-"""Put two models on the shelf, label them, and mark the one in use. It uses your notebook from Lesson 1.1."""
+"""Put two models on the shelf, label them, and mark the one in use. It uses your notebook from Lesson 1."""
 import json
 import logging
 import os
@@ -12,7 +12,7 @@ from mlflow import MlflowClient
 logging.getLogger("alembic").setLevel(logging.ERROR)
 NAME = "pet-adoption"
 if not Path("my-work/mlflow.db").exists():
-    sys.exit("There's no notebook yet. Run my-work/five_runs.py from Lesson 1.1 first.")
+    sys.exit("There's no notebook yet. Run my-work/five_runs.py from Lesson 1 first.")
 mlflow.set_tracking_uri("sqlite:///my-work/mlflow.db")
 client = MlflowClient()
 

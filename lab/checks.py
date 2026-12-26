@@ -53,7 +53,7 @@ def check_shelf(work):
         first = run(["my-work/five_runs.py"], folder) if (folder / "my-work/five_runs.py").exists() else None
         done = run(["my-work/shelf.py"], folder)
         seen, _ = probe(folder, READ_SHELF)
-    note = " Finish Lesson 1.1 first." if first is None or first.returncode else why(done)
+    note = " Finish Lesson 1 first." if first is None or first.returncode else why(done)
     seen = seen or {"count": 0, "labels": [], "live_f1": 0, "best_f1": 1}
     return [
         (seen["count"] == 2, f"The shelf should hold two versions.{note}"),
@@ -140,9 +140,9 @@ def check_canary(work):
 
 
 LESSONS = {
-    "1.1": ("The Lab Notebook", "log every run, and pick one with a reason", ["five_runs.py"], check_runs),
-    "1.2": ("The Model Shelf", "register versions, and name the live one", ["shelf.py"], check_shelf),
-    "2.1": ("The Health Monitor", "build a dashboard and an alert people trust", ["health.py"], check_health),
-    "2.2": ("The Weather Station", "find drift, and retrain only if it helps", ["drift.py"], check_drift),
-    "3.1": ("The Test Kitchen", "release to a few first, and go back fast", ["canary.py"], check_canary),
+    "1": ("The Lab Notebook", "log every run, and pick one with a reason", ["five_runs.py"], check_runs),
+    "2": ("The Model Shelf", "register versions, and name the live one", ["shelf.py"], check_shelf),
+    "3": ("The Health Monitor", "build a dashboard and an alert people trust", ["health.py"], check_health),
+    "4": ("The Weather Station", "find drift, and retrain only if it helps", ["drift.py"], check_drift),
+    "5": ("The Test Kitchen", "release to a few first, and go back fast", ["canary.py"], check_canary),
 }

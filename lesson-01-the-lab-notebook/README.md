@@ -1,33 +1,30 @@
-# Lesson 1.1: The Lab Notebook
+# Lesson 1: The Lab Notebook
 
-**Stage 1: Know What You Shipped** · 25 minutes · free and offline, on your own computer
+25 minutes · free and offline, on your own computer
 
 > **Core idea:** If you didn't write it down, it didn't happen.
 
+**Before you start:** finish [START-HERE.md](../START-HERE.md). Open the course in VS Code, then open its terminal.
+In the terminal, look for `(.venv)` at the start of your prompt. Not there? [Turn on your box](../START-HERE.md#turn-on-your-box).
 **Remember this?** How do you compare two models fairly? *(Same data, same test, same score.)*
+Every command works on Mac and Windows, typed exactly as written, from the course folder.
 
 ## The story
 
 You made the best soup of your life. A friend asks for the recipe. You tried ten versions, and you can't
 remember which one it was.
 
-## The three steps
+**Your station:** the first one. You **write down the recipe**.
 
-| Step | What you do |
-|---|---|
-| **1.** | Log the settings |
-| **2.** | Log the score |
-| **3.** | Compare, then choose |
+```text
+[WRITE THE RECIPE] -> label the carton -> watch the fridge -> check the date -> let one table taste
+```
 
-## New words
+**Three steps today:**
 
-| Word | Plain words |
-|---|---|
-| **Experiment** | One question you are testing |
-| **Run** | One try |
-| **Parameter** | A setting you chose |
-| **Metric** | A score |
-| **MLflow** | A tool that keeps the notebook |
+1. Log the settings
+2. Log the score
+3. Compare, then choose
 
 ## Your 25 minutes
 
@@ -44,9 +41,11 @@ remember which one it was.
 
 You tried ten versions last week. One was great.
 
+**Guess first:** you have ten scores. Can you rebuild the best one?
+
 <!-- run -->
 ```bash
-python stage-1/lesson-1-1/demo/lost_recipe.py
+python lesson-01-the-lab-notebook/demo/lost_recipe.py
 ```
 
 **You should see:**
@@ -59,6 +58,16 @@ settings of the best one: ???
 
 You know it scored 0.484. You can't make it again. That happens to real teams, with real money.
 
+## New words
+
+| Word | Plain words |
+|---|---|
+| **Experiment** | One question you are testing |
+| **Run** | One try |
+| **Parameter** | A setting you chose |
+
+Two more, for later in this lesson: **Metric**: a score. **MLflow**: a tool that keeps the notebook.
+
 ## 2. Log a Run (5 min)
 
 **MLflow** is a lab notebook that never forgets. Each try is a **run**. A run keeps three things:
@@ -69,9 +78,11 @@ You know it scored 0.484. You can't make it again. That happens to real teams, w
 | **Metrics** | The taste score | `taste = 0.8` |
 | **Files** | The dish itself | The model file |
 
+**Guess first:** what three things will the notebook keep?
+
 <!-- run -->
 ```bash
-python stage-1/lesson-1-1/demo/one_run.py
+python lesson-01-the-lab-notebook/demo/one_run.py
 ```
 
 **You should see:**
@@ -103,7 +114,7 @@ Run B looks better. Is it?
 
 <!-- run -->
 ```bash
-python stage-1/lesson-1-1/demo/unfair.py
+python lesson-01-the-lab-notebook/demo/unfair.py
 ```
 
 **You should see:**
@@ -113,7 +124,7 @@ run A, on the hard test: 5 of 8 right
 run B, on the easy test: 7 of 8 right
 ```
 
-1. Open `stage-1/lesson-1-1/demo/unfair.py`. Change `SAME_TEST = False` to `SAME_TEST = True`. Save, and run it.
+1. Open `lesson-01-the-lab-notebook/demo/unfair.py`. Change `SAME_TEST = False` to `SAME_TEST = True`. Save, and run it.
 
 **You should see:**
 
@@ -132,7 +143,7 @@ Copy the half-done file:
 
 | Mac · Linux | Windows (PowerShell) |
 |---|---|
-| `cp stage-1/lesson-1-1/practice/five_runs.py my-work/` | `Copy-Item stage-1/lesson-1-1/practice/five_runs.py my-work/` |
+| `cp lesson-01-the-lab-notebook/practice/five_runs.py my-work/` | `Copy-Item lesson-01-the-lab-notebook/practice/five_runs.py my-work/` |
 
 Open `my-work/five_runs.py`, and fill the four gaps:
 
@@ -146,18 +157,18 @@ python my-work/five_runs.py
 ```
 
 **You should see:** five runs with their settings and scores, and then your pick. Want to see the notebook in your browser? It's
-the first [small project](../../projects/README.md).
+the first [small project](../projects/README.md).
 
 ## Checkpoint
 
-| Mac · Linux | Windows, or no `make` |
+| Mac and Windows | Shortcut, if you have `make` |
 |---|---|
-| `make my-check LESSON=1.1` | `python course.py my-check 1.1` |
+| `python course.py my-check 1` | `make my-check LESSON=1` |
 
 **You should see:**
 
 ```text
-Lesson 1.1 - The Lab Notebook
+Lesson 1 - The Lab Notebook
   Score: 3 / 3
 ```
 
@@ -165,12 +176,12 @@ If something is off, it gives you a hint. It never shows the answer.
 
 ## Stuck?
 
-| You see | Do this |
-|---|---|
-| `NameError: name '____' is not defined` | A gap is still there. Search the file for `____` |
-| `No module named 'mlflow'` | You're outside the box. Turn on `.venv`, then install the requirements |
-| `log_metric() missing 1 required positional argument` | It needs a name and a number: `"f1"`, then `f1` |
-| `PermissionError` on `mlflow.db` | Something has the notebook open. Close `mlflow ui`, and try again |
+| You see | What it means | Do this |
+|---|---|---|
+| `NameError: name '____' is not defined` | Python met a gap you haven't filled | Search the file for `____` |
+| `No module named 'mlflow'` | Python can't find MLflow | You're outside the box. Turn on `.venv`, then install the requirements |
+| `log_metric() missing 1 required positional argument` | The score has a name but no number | It needs a name and a number: `"f1"`, then `f1` |
+| `PermissionError` on `mlflow.db` | Another program is using the file | Something has the notebook open. Close `mlflow ui`, and try again |
 
 ## Self-check
 
@@ -192,7 +203,7 @@ Ask them to make you the same sandwich as last time. What would they need to hav
 
 **You can find any run.** Next: decide which one goes live.
 
-Go to **[Lesson 1.2: The Model Shelf](../../stage-1/lesson-1-2/README.md)**.
+Go to **[Lesson 2: The Model Shelf](../lesson-02-the-model-shelf/README.md)**.
 
 ---
 
